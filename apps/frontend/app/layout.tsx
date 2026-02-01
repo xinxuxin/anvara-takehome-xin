@@ -1,27 +1,30 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Nav } from './components/nav';
-
-// TODO: Add ErrorBoundary wrapper for graceful error handling
-// TODO: Consider adding a loading.tsx for Suspense boundaries
-// TODO: Add Open Graph metadata for social media sharing
-// TODO: Add Twitter Card metadata
-// TODO: Consider adding favicon and app icons
+import { Footer } from './components/footer';
 
 export const metadata: Metadata = {
   title: 'Anvara Marketplace',
   description: 'Sponsorship marketplace connecting sponsors with publishers',
-  // Missing: openGraph, twitter, icons, viewport, etc.
+  openGraph: {
+    title: 'Anvara Marketplace',
+    description: 'The sponsorship marketplace connecting sponsors with publishers',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Anvara Marketplace',
+    description: 'The sponsorship marketplace connecting sponsors with publishers',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // HINT: If using React Query, you would wrap children with QueryClientProvider here
-  // See: https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased">
+      <body className="flex min-h-screen flex-col antialiased">
         <Nav />
-        <main className="mx-auto max-w-6xl p-4">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 p-4">{children}</main>
+        <Footer />
       </body>
     </html>
   );

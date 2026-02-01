@@ -8,4 +8,11 @@ export default [
       // Frontend-specific rules
     },
   },
+  {
+    // Allow console statements in Server Actions for debugging
+    files: ['**/actions.ts'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
 ];

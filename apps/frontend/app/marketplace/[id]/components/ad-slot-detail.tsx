@@ -137,8 +137,9 @@ export function AdSlotDetail({ id }: Props) {
       setBookingSuccess(false);
       setAdSlot({ ...adSlot, isAvailable: true });
       setMessage('');
-    } catch (err) {
-      console.error('Failed to unbook:', err);
+    } catch {
+      // Error handling for unbook - user can retry
+      setBookingError('Failed to reset booking');
     }
   };
 

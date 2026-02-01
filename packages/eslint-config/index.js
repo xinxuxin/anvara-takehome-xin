@@ -55,7 +55,11 @@ export const reactConfig = [
       },
       globals: {
         ...globals.browser,
+        ...globals.node, // Include Node.js globals for Next.js server components
         ...globals.es2022,
+        React: 'readonly', // React is auto-imported in Next.js
+        RequestInit: 'readonly', // Web API types
+        HeadersInit: 'readonly',
       },
     },
     plugins: {

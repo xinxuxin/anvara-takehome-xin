@@ -11,19 +11,24 @@ export function Nav() {
   const user = session?.user;
   const [role, setRole] = useState<UserRole>(null);
 
-  // TODO: Convert to server component and fetch role server-side
   // Fetch user role from backend when user is logged in
   useEffect(() => {
-    if (user?.id) {
-      fetch(
-        `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4291'}/api/auth/role/${user.id}`
-      )
-        .then((res) => res.json())
-        .then((data) => setRole(data.role))
-        .catch(() => setRole(null));
-    } else {
-      setRole(null);
+    // If no user, role stays at initial null value
+    if (!user?.id) {
+      return;
     }
+
+    // Fetch role for authenticated user
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4291';
+    fetch(`${apiUrl}/api/auth/role/${user.id}`)
+      .then((res) => res.json())
+      .then((data) => setRole(data.role))
+      .catch(() => setRole(null));
+
+    // Reset role when user changes (cleanup function)
+    return () => {
+      setRole(null);
+    };
   }, [user?.id]);
 
   // TODO: Add active link styling using usePathname() from next/navigation
