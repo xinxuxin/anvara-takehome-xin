@@ -23,10 +23,7 @@ export function CreateAdSlotButton() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
           <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
             <h2 className="mb-4 text-xl font-bold">Create New Ad Slot</h2>
-            <AdSlotForm
-              onSuccess={() => setIsOpen(false)}
-              onCancel={() => setIsOpen(false)}
-            />
+            <AdSlotForm onSuccess={() => setIsOpen(false)} onCancel={() => setIsOpen(false)} />
           </div>
         </div>
       )}

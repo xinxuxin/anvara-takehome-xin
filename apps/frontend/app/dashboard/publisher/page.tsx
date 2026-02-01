@@ -9,9 +9,7 @@ import { getPublisherAdSlots } from './actions';
 
 // Loading skeleton component
 function AdSlotListSkeleton() {
-  return (
-    <div className="py-8 text-center text-[--color-muted]">Loading ad slots...</div>
-  );
+  return <div className="py-8 text-center text-[--color-muted]">Loading ad slots...</div>;
 }
 
 /**

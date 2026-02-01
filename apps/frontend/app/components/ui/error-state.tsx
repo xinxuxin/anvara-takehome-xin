@@ -10,11 +10,7 @@ interface ErrorStateProps {
  * Reusable error state component with optional retry action
  * Displays user-friendly error messages with clear next steps
  */
-export function ErrorState({
-  title = 'Something went wrong',
-  message,
-  onRetry,
-}: ErrorStateProps) {
+export function ErrorState({ title = 'Something went wrong', message, onRetry }: ErrorStateProps) {
   return (
     <div className="rounded-lg border border-red-200 bg-red-50 p-6 text-center">
       <div className="mb-3 text-4xl">⚠️</div>

@@ -78,7 +78,9 @@ export function AdSlotCard({ adSlot }: AdSlotCardProps) {
 
       {/* Price and availability */}
       <div className="mb-3 flex items-center justify-between">
-        <span className={`text-sm ${adSlot.isAvailable ? 'text-green-600' : 'text-[--color-muted]'}`}>
+        <span
+          className={`text-sm ${adSlot.isAvailable ? 'text-green-600' : 'text-[--color-muted]'}`}
+        >
           {adSlot.isAvailable ? 'Available' : 'Booked'}
         </span>
         <span className="font-semibold text-[--color-primary]">

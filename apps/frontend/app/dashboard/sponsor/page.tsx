@@ -9,9 +9,7 @@ import { getSponsorCampaigns } from './actions';
 
 // Loading skeleton component
 function CampaignListSkeleton() {
-  return (
-    <div className="py-8 text-center text-[--color-muted]">Loading campaigns...</div>
-  );
+  return <div className="py-8 text-center text-[--color-muted]">Loading campaigns...</div>;
 }
 
 /**

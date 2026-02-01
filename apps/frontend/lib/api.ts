@@ -65,8 +65,7 @@ interface PlacementInput {
 export const getCampaigns = (sponsorId?: string): Promise<Campaign[]> =>
   api<Campaign[]>(sponsorId ? `/api/campaigns?sponsorId=${sponsorId}` : '/api/campaigns');
 
-export const getCampaign = (id: string): Promise<Campaign> =>
-  api<Campaign>(`/api/campaigns/${id}`);
+export const getCampaign = (id: string): Promise<Campaign> => api<Campaign>(`/api/campaigns/${id}`);
 
 export const createCampaign = (data: CampaignInput): Promise<Campaign> =>
   api<Campaign>('/api/campaigns', { method: 'POST', body: JSON.stringify(data) });
@@ -81,8 +80,7 @@ export const deleteCampaign = (id: string): Promise<void> =>
 export const getAdSlots = (publisherId?: string): Promise<AdSlot[]> =>
   api<AdSlot[]>(publisherId ? `/api/ad-slots?publisherId=${publisherId}` : '/api/ad-slots');
 
-export const getAdSlot = (id: string): Promise<AdSlot> =>
-  api<AdSlot>(`/api/ad-slots/${id}`);
+export const getAdSlot = (id: string): Promise<AdSlot> => api<AdSlot>(`/api/ad-slots/${id}`);
 
 export const createAdSlot = (data: AdSlotInput): Promise<AdSlot> =>
   api<AdSlot>('/api/ad-slots', { method: 'POST', body: JSON.stringify(data) });
@@ -94,12 +92,10 @@ export const deleteAdSlot = (id: string): Promise<void> =>
   api<void>(`/api/ad-slots/${id}`, { method: 'DELETE' });
 
 // Placements API
-export const getPlacements = (): Promise<Placement[]> =>
-  api<Placement[]>('/api/placements');
+export const getPlacements = (): Promise<Placement[]> => api<Placement[]>('/api/placements');
 
 export const createPlacement = (data: PlacementInput): Promise<Placement> =>
   api<Placement>('/api/placements', { method: 'POST', body: JSON.stringify(data) });
 
 // Dashboard API
-export const getStats = (): Promise<DashboardStats> =>
-  api<DashboardStats>('/api/dashboard/stats');
+export const getStats = (): Promise<DashboardStats> => api<DashboardStats>('/api/dashboard/stats');

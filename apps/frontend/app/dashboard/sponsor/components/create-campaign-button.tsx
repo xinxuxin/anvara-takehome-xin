@@ -23,10 +23,7 @@ export function CreateCampaignButton() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
           <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg bg-white p-6 shadow-xl">
             <h2 className="mb-4 text-xl font-bold">Create New Campaign</h2>
-            <CampaignForm
-              onSuccess={() => setIsOpen(false)}
-              onCancel={() => setIsOpen(false)}
-            />
+            <CampaignForm onSuccess={() => setIsOpen(false)} onCancel={() => setIsOpen(false)} />
           </div>
         </div>
       )}

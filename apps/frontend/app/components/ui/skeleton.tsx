@@ -3,12 +3,7 @@
  * Provides animated placeholder content while data is loading
  */
 export function Skeleton({ className = '' }: { className?: string }) {
-  return (
-    <div
-      className={`animate-pulse rounded bg-gray-200 ${className}`}
-      aria-hidden="true"
-    />
-  );
+  return <div className={`animate-pulse rounded bg-gray-200 ${className}`} aria-hidden="true" />;
 }
 
 /**

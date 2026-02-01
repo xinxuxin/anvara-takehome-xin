@@ -128,8 +128,8 @@ export function NewsletterForm() {
 
       {/* Privacy notice */}
       <p className="text-xs text-[--color-muted]">
-        Get notified about new ad slots, sponsor opportunities, and marketplace updates.
-        We respect your privacy.
+        Get notified about new ad slots, sponsor opportunities, and marketplace updates. We respect
+        your privacy.
       </p>
     </form>
   );

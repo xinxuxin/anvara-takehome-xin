@@ -45,7 +45,7 @@ router.post('/subscribe', (req: Request, res: Response): void => {
 
   res.status(201).json({
     success: true,
-    message: 'Thanks for subscribing! You\'ll receive our latest updates.',
+    message: "Thanks for subscribing! You'll receive our latest updates.",
   });
 });
 

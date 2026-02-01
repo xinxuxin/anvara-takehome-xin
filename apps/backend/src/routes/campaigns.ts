@@ -1,12 +1,7 @@
 import { Router, type Response, type IRouter } from 'express';
 import { prisma } from '../db.js';
 import { getParam } from '../utils/helpers.js';
-import {
-  requireAuth,
-  requireRole,
-  verifySponsorOwnership,
-  type AuthRequest,
-} from '../auth.js';
+import { requireAuth, requireRole, verifySponsorOwnership, type AuthRequest } from '../auth.js';
 
 const router: IRouter = Router();
 
@@ -23,36 +18,31 @@ const router: IRouter = Router();
  * - Requires SPONSOR role (403 if not a sponsor)
  * - Only returns campaigns owned by the authenticated user's sponsor
  */
-router.get(
-  '/',
-  requireAuth,
-  requireRole(['SPONSOR']),
-  async (req: AuthRequest, res: Response) => {
-    try {
-      const { status } = req.query;
+router.get('/', requireAuth, requireRole(['SPONSOR']), async (req: AuthRequest, res: Response) => {
+  try {
+    const { status } = req.query;
 
-      // Filter campaigns by the authenticated user's sponsorId
-      // This ensures users can only see their own campaigns
-      const campaigns = await prisma.campaign.findMany({
-        where: {
-          // SECURITY: Scope to user's own sponsor only
-          sponsorId: req.user!.sponsorId,
-          ...(status && { status: status as string as 'ACTIVE' | 'PAUSED' | 'COMPLETED' }),
-        },
-        include: {
-          sponsor: { select: { id: true, name: true, logo: true } },
-          _count: { select: { creatives: true, placements: true } },
-        },
-        orderBy: { createdAt: 'desc' },
-      });
+    // Filter campaigns by the authenticated user's sponsorId
+    // This ensures users can only see their own campaigns
+    const campaigns = await prisma.campaign.findMany({
+      where: {
+        // SECURITY: Scope to user's own sponsor only
+        sponsorId: req.user!.sponsorId,
+        ...(status && { status: status as string as 'ACTIVE' | 'PAUSED' | 'COMPLETED' }),
+      },
+      include: {
+        sponsor: { select: { id: true, name: true, logo: true } },
+        _count: { select: { creatives: true, placements: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
 
-      res.json(campaigns);
-    } catch (error) {
-      console.error('Error fetching campaigns:', error);
-      res.status(500).json({ error: 'Failed to fetch campaigns' });
-    }
+    res.json(campaigns);
+  } catch (error) {
+    console.error('Error fetching campaigns:', error);
+    res.status(500).json({ error: 'Failed to fetch campaigns' });
   }
-);
+});
 
 /**
  * GET /api/campaigns/:id - Get a single campaign with details
@@ -114,67 +104,62 @@ router.get(
  * - Requires SPONSOR role (403 if not a sponsor)
  * - Campaign is automatically created for the authenticated user's sponsor
  */
-router.post(
-  '/',
-  requireAuth,
-  requireRole(['SPONSOR']),
-  async (req: AuthRequest, res: Response) => {
-    try {
-      const {
+router.post('/', requireAuth, requireRole(['SPONSOR']), async (req: AuthRequest, res: Response) => {
+  try {
+    const {
+      name,
+      description,
+      budget,
+      cpmRate,
+      cpcRate,
+      startDate,
+      endDate,
+      targetCategories,
+      targetRegions,
+    } = req.body;
+
+    // Validate required fields
+    if (!name || !budget || !startDate || !endDate) {
+      res.status(400).json({
+        error: 'Name, budget, startDate, and endDate are required',
+      });
+      return;
+    }
+
+    // SECURITY: Use the authenticated user's sponsorId, not from request body
+    // This prevents users from creating campaigns for other sponsors
+    const sponsorId = req.user!.sponsorId;
+
+    if (!sponsorId) {
+      res.status(403).json({ error: 'User is not associated with a sponsor' });
+      return;
+    }
+
+    const campaign = await prisma.campaign.create({
+      data: {
         name,
         description,
         budget,
         cpmRate,
         cpcRate,
-        startDate,
-        endDate,
-        targetCategories,
-        targetRegions,
-      } = req.body;
+        startDate: new Date(startDate),
+        endDate: new Date(endDate),
+        targetCategories: targetCategories || [],
+        targetRegions: targetRegions || [],
+        // SECURITY: Always use authenticated user's sponsorId
+        sponsorId,
+      },
+      include: {
+        sponsor: { select: { id: true, name: true } },
+      },
+    });
 
-      // Validate required fields
-      if (!name || !budget || !startDate || !endDate) {
-        res.status(400).json({
-          error: 'Name, budget, startDate, and endDate are required',
-        });
-        return;
-      }
-
-      // SECURITY: Use the authenticated user's sponsorId, not from request body
-      // This prevents users from creating campaigns for other sponsors
-      const sponsorId = req.user!.sponsorId;
-
-      if (!sponsorId) {
-        res.status(403).json({ error: 'User is not associated with a sponsor' });
-        return;
-      }
-
-      const campaign = await prisma.campaign.create({
-        data: {
-          name,
-          description,
-          budget,
-          cpmRate,
-          cpcRate,
-          startDate: new Date(startDate),
-          endDate: new Date(endDate),
-          targetCategories: targetCategories || [],
-          targetRegions: targetRegions || [],
-          // SECURITY: Always use authenticated user's sponsorId
-          sponsorId,
-        },
-        include: {
-          sponsor: { select: { id: true, name: true } },
-        },
-      });
-
-      res.status(201).json(campaign);
-    } catch (error) {
-      console.error('Error creating campaign:', error);
-      res.status(500).json({ error: 'Failed to create campaign' });
-    }
+    res.status(201).json(campaign);
+  } catch (error) {
+    console.error('Error creating campaign:', error);
+    res.status(500).json({ error: 'Failed to create campaign' });
   }
-);
+});
 
 /**
  * PUT /api/campaigns/:id - Update a campaign

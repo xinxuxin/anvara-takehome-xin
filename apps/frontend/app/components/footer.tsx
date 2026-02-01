@@ -15,8 +15,8 @@ export function Footer() {
           <div className="md:col-span-2">
             <h3 className="mb-2 text-lg font-semibold">Stay Updated</h3>
             <p className="mb-4 text-sm text-[--color-muted]">
-              Subscribe to our newsletter for the latest ad slots, sponsor opportunities,
-              and marketplace updates.
+              Subscribe to our newsletter for the latest ad slots, sponsor opportunities, and
+              marketplace updates.
             </p>
             <NewsletterForm />
           </div>

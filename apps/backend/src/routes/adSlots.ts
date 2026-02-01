@@ -1,12 +1,7 @@
 import { Router, type Response, type IRouter } from 'express';
 import { prisma } from '../db.js';
 import { getParam } from '../utils/helpers.js';
-import {
-  requireAuth,
-  requireRole,
-  verifyPublisherOwnership,
-  type AuthRequest,
-} from '../auth.js';
+import { requireAuth, requireRole, verifyPublisherOwnership, type AuthRequest } from '../auth.js';
 
 const router: IRouter = Router();
 
